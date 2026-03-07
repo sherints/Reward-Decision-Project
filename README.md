@@ -62,7 +62,7 @@ Local tests achieved approximately:
 # Architecture Overview
 
 The service follows a **modular microservice-style architecture** separating concerns across API, services, utilities, and configuration.
-
+```
 reward-decision-service
 │
 ├── app
@@ -89,9 +89,7 @@ reward-decision-service
 ├── tests
 │
 ├── load_test
-│
-└── Dockerfile
-
+```
 Key principles followed:
 
 * Separation of concerns
