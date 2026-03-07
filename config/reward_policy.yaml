@@ -22,6 +22,8 @@ daily_cac_cap:
   NEW: 200
   RETURNING: 100
   POWER: 50
+  
+idempotency_ttl: 86400
 
 feature_flags:
   prefer_xp_mode: false

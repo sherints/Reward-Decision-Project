@@ -1,7 +1,9 @@
 import json
 from app.core.cache import get, set
+from app.utils.policy_loader import load_policy
 
-TTL = 86400
+policy = load_policy()
+TTL = policy["idempotency_ttl"]
 
 def build_key(txn_id, user_id, merchant_id):
     return f"idem:{txn_id}:{user_id}:{merchant_id}"

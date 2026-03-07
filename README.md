@@ -28,6 +28,10 @@ http://localhost:8000
 API docs:
 http://localhost:8000/docs
 
+# Pytest
+Run:
+python -m pytest
+
 
 # Load Testing
 

@@ -1,4 +1,4 @@
-import uuid
+import hashlib ,uuid
 from app.utils.persona import get_persona
 from app.utils.policy_loader import load_policy
 from app.services.cac_service import get_current, add_value
@@ -6,9 +6,8 @@ from app.services.cac_service import get_current, add_value
 policy = load_policy()
 
 def deterministic_reward(txn_id):
-
-    idx = abs(hash(txn_id)) % 3
-
+    h = hashlib.md5(txn_id.encode()).hexdigest()
+    idx = int(h, 16) % len(policy["reward_types"])
     return policy["reward_types"][idx]
 
 def decide_reward(req):
@@ -26,6 +25,9 @@ def decide_reward(req):
 
     reward_value = 0
 
+    reason_codes = []
+    reason_codes.append("BASE_POLICY")
+
     if reward_type != "XP":
 
         cap = policy["daily_cac_cap"][persona]
@@ -38,8 +40,12 @@ def decide_reward(req):
 
             reward_type = "XP"
             reward_value = 0
+            reason_codes.append("CAC_LIMIT_REACHED")
+
         else:
             add_value(req.user_id, reward_value)
+
+    reason_codes.append("XP_CALCULATED")
 
     return {
         "decision_id": str(uuid.uuid4()),
@@ -47,7 +53,7 @@ def decide_reward(req):
         "reward_type": reward_type,
         "reward_value": reward_value,
         "xp": int(xp),
-        "reason_codes": ["BASE_POLICY"],
+        "reason_codes": reason_codes,
         "meta": {
             "persona": persona
         }

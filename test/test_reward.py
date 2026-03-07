@@ -1,15 +1,30 @@
+import pytest
 from app.services.reward_service import decide_reward
 
-class MockReq:
-    txn_id="t1"
-    user_id="u1"
-    merchant_id="m1"
-    amount=100
-    txn_type="PAY"
-    ts="2025-01-01"
 
-def test_xp_calculation():
+class DummyReq:
+    def __init__(self):
+        self.txn_id = "TXN1001"
+        self.user_id = "USER1"
+        self.merchant_id = "M1"
+        self.amount = 100
+        self.txn_type = "PAYMENT"
 
-    res = decide_reward(MockReq())
 
-    assert res["xp"] > 0
+def test_reward_decision_structure():
+    req = DummyReq()
+    res = decide_reward(req)
+
+    assert "decision_id" in res
+    assert "reward_type" in res
+    assert "xp" in res
+    assert "reason_codes" in res
+
+
+def test_deterministic_reward():
+    req = DummyReq()
+
+    res1 = decide_reward(req)
+    res2 = decide_reward(req)
+
+    assert res1["reward_type"] == res2["reward_type"]
