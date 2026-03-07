@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+redis
+pyyaml
+pytest
+cachetools
+locust
+httpx

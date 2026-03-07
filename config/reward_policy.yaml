@@ -1,0 +1,27 @@
+policy_version: "v1"
+
+xp_per_rupee: 2
+max_xp_per_txn: 500
+
+reward_types:
+  - XP
+  - CHECKOUT
+  - GOLD
+
+reward_weights:
+  XP: 0.6
+  CHECKOUT: 0.3
+  GOLD: 0.1
+
+persona_multipliers:
+  NEW: 1.5
+  RETURNING: 1.2
+  POWER: 2.0
+
+daily_cac_cap:
+  NEW: 200
+  RETURNING: 100
+  POWER: 50
+
+feature_flags:
+  prefer_xp_mode: false
