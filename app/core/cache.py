@@ -13,11 +13,11 @@ try:
     # test connection
     r.ping()
     redis_available = True
-    print("✅ Redis connected")
+    
 
 except Exception:
     redis_available = False
-    print("⚠️ Redis not available, using in-memory cache")
+    
 
 
 def get(key):

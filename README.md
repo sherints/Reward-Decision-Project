@@ -15,6 +15,9 @@ source venv/bin/activate
 
 pip install -r requirements.txt
 
+## Redis setup
+
+docker run -d -p 6379:6379 redis
 
 
 ## Start server
