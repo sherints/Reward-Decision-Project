@@ -32,9 +32,13 @@ def decide_reward(req):
 
         cap = policy["daily_cac_cap"][persona]
 
-        current = get_current(req.user_id)
+        current = get_current(req.user_id,req.ts)
 
-        reward_value = int(req.amount * 0.05)
+        # reward_percentage =policy["reward_percentage"]
+        # reward_value = int(req.amount * reward_percentage)
+
+        reward_percentage = policy["reward_values"][reward_type]
+        reward_value = int(req.amount * reward_percentage)
 
         if current + reward_value > cap:
 
@@ -43,7 +47,7 @@ def decide_reward(req):
             reason_codes.append("CAC_LIMIT_REACHED")
 
         else:
-            add_value(req.user_id, reward_value)
+            add_value(req.user_id, reward_value,req.ts)
 
     reason_codes.append("XP_CALCULATED")
 

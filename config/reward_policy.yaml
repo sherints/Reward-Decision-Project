@@ -22,8 +22,12 @@ daily_cac_cap:
   NEW: 200
   RETURNING: 100
   POWER: 50
-  
+
 idempotency_ttl: 86400
+reward_values:
+    XP: 0
+    CHECKOUT: 0.05
+    GOLD: 0.02
 
 feature_flags:
   prefer_xp_mode: false

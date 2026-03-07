@@ -1,17 +1,18 @@
-from datetime import date
+from datetime import date,datetime
 from app.core.cache import get, set
-from datetime import datetime
+
 
 cac_store = {}
 
-def _get_key(user_id):
-    today = datetime.utcnow().date()
-    return f"{user_id}:{today}"
+def _get_key(user_id,timestamp):
+    # today = datetime.utcnow().date()
+    txn_date = timestamp.strftime("%Y-%m-%d")
+    return f"{user_id}:{txn_date}"
 
-def get_current(user_id):
-    key = _get_key(user_id)
+def get_current(user_id,timestamp):
+    key = _get_key(user_id,timestamp)
     return cac_store.get(key, 0)
 
-def add_value(user_id, value):
-    key = _get_key(user_id)
-    cac_store[key] = get_current(user_id) + value
+def add_value(user_id, value,timestamp):
+    key = _get_key(user_id,timestamp)
+    cac_store[key] = get_current(user_id,timestamp) + value
