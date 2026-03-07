@@ -48,6 +48,17 @@ Simulate users sending reward requests.
 
 
 Local tests achieved approximately:
+Performance Test
+
+Tool: Locust
+Users: 50
+Spawn rate: 5 users/sec
+
+Results (local machine):
+Requests/sec: ~250
+p95 latency: 17 ms
+p99 latency: 40 ms
+Failure rate: 0%
 
 * ~300 requests/sec
 * low latency responses

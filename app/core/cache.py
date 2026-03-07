@@ -1,24 +1,18 @@
 # app/core/cache.py
 
-import time
+redis_client = None 
 
-cache_store = {}
+def init_redis():
+    global redis_client
+    if redis_client is None:
+        import redis
+        redis_client = redis.Redis(host='localhost', port=6379, db=0)
+    return redis_client
 
 def get(key):
-    item = cache_store.get(key)
+    r = init_redis()
+    return r.get(key)
 
-    if not item:
-        return None
-
-    value, expiry = item
-
-    if expiry and expiry < time.time():
-        del cache_store[key]
-        return None
-
-    return value
-
-
-def set(key, value, ttl=None):
-    expiry = time.time() + ttl if ttl else None
-    cache_store[key] = (value, expiry)
+def set(key, value, expire=None):
+    r = init_redis()
+    r.set(key, value, ex=expire)
